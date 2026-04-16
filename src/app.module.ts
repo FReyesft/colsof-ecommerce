@@ -27,6 +27,11 @@ import { AppService } from './app.service';
           });
           return connection;
         },
+        onConnectionCreate: (connection) => {
+          connection.on('error', (error) => {
+            console.error('ERROR CONECTANDOSE (onConnectionCreate):', error);
+          });
+        },
       }),
     }),
 
